@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rise of Nationalism in Europe — Interactive Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15203b;          /* deep print ink */
+    --ink-soft:#23304f;
+    --paper:#f4ecd8;        /* aged paper card surface */
+    --paper-edge:#e6d9b8;
+    --gold:#c39a2b;         /* oak leaves / gilt — heroism */
+    --gold-deep:#9c7918;
+    --crimson:#9e2b25;      /* liberty cap / tricolour red */
+    --teal:#1f6f6b;         /* NCERT section accent */
+    --cream-text:#f7f1e1;
+    --muted:#8a7c5d;
+    --line:rgba(195,154,43,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream-text);
+    font-family:'Spectral',Georgia,serif;
+    font-size:18px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+
+  .eyebrow{
+    font-family:'Archivo',sans-serif;
+    text-transform:uppercase;letter-spacing:.22em;
+    font-size:12px;font-weight:600;color:var(--gold);
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:90px 22px 70px;
+    text-align:center;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, rgba(195,154,43,.16), transparent 60%),
+      linear-gradient(180deg,#101931, #15203b);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero .crest{
+    width:54px;height:54px;margin:0 auto 22px;display:block;
+    opacity:0;transform:scale(.7) rotate(-8deg);
+    animation:crestIn 1s cubic-bezier(.2,.8,.2,1) .1s forwards;
+  }
+  @keyframes crestIn{to{opacity:1;transform:scale(1) rotate(0)}}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:800;
+    font-size:clamp(34px,6.5vw,68px);line-height:1.02;
+    letter-spacing:-.01em;color:#fff;max-width:14ch;margin:0 auto;
+  }
+  .hero h1 span{color:var(--gold);font-style:italic;font-weight:600}
+  .hero .sub{
+    margin:22px auto 0;max-width:60ch;color:#cdd3e0;font-size:18px;
+  }
+  .hero .meta{
+    margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  }
+  .pill{
+    font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:600;
+    letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;
+    padding:7px 15px;color:var(--gold);background:rgba(195,154,43,.06);
+  }
+  /* fade-up util */
+  .fu{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fu.in{opacity:1;transform:none}
+  .hero .sub,.hero .meta{opacity:0;animation:fadeUp .8s ease .45s forwards}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;border-bottom:1px solid rgba(195,154,43,.12)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;
+    color:var(--ink);background:var(--gold);border-radius:4px;
+    padding:3px 9px;letter-spacing:.05em;flex:none;
+  }
+  h2.sec-title{
+    font-family:'Fraunces',serif;font-weight:800;
+    font-size:clamp(26px,4vw,40px);color:#fff;line-height:1.05;
+  }
+  .sec-lead{color:#c2c8d6;max-width:64ch;margin:14px 0 34px;font-size:17px}
+
+  /* ---------- TIMELINE (signature) ---------- */
+  .timeline-sec{background:linear-gradient(180deg,#15203b,#131c33)}
+  .tl-hint{font-family:'Archivo',sans-serif;font-size:12.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+  .tl-track{position:relative;display:flex;gap:6px;overflow-x:auto;padding:34px 4px 12px;scrollbar-width:thin}
+  .tl-track::-webkit-scrollbar{height:7px}
+  .tl-track::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:9px}
+  .tl-track::before{
+    content:"";position:absolute;left:0;right:0;top:46px;height:2px;
+    background:linear-gradient(90deg,transparent,var(--line),transparent);
+  }
+  .tl-node{
+    flex:1 0 120px;min-width:120px;text-align:center;position:relative;cursor:pointer;
+    opacity:0;transform:translateY(14px);transition:.5s;
+  }
+  .tl-node.in{opacity:1;transform:none}
+  .tl-dot{
+    width:15px;height:15px;border-radius:50%;background:var(--ink);
+    border:2px solid var(--gold);margin:24px auto 12px;transition:.25s;position:relative;z-index:2;
+  }
+  .tl-node:hover .tl-dot,.tl-node.active .tl-dot{background:var(--gold);transform:scale(1.35);box-shadow:0 0 0 5px rgba(195,154,43,.18)}
+  .tl-year{font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;color:var(--gold)}
+  .tl-mini{font-size:12.5px;color:#aeb6c6;margin-top:3px;line-height:1.3}
+  .tl-detail{
+    margin-top:26px;background:var(--paper);color:var(--ink);
+    border-radius:12px;padding:22px 24px;border:1px solid var(--paper-edge);
+    box-shadow:0 18px 40px -22px rgba(0,0,0,.7);
+    min-height:84px;
+  }
+  .tl-detail .y{font-family:'Archivo',sans-serif;font-weight:700;color:var(--crimson);letter-spacing:.04em}
+  .tl-detail p{margin-top:6px;font-size:16.5px;line-height:1.55}
+
+  /* ---------- Q&A CARDS ---------- */
+  .qcard{
+    background:linear-gradient(180deg,#1b2745,#18223d);
+    border:1px solid rgba(195,154,43,.22);border-radius:14px;
+    padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden;
+  }
+  .qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+  .qtag{display:inline-block;font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:9px}
+  .q{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#fff;line-height:1.32}
+  .reveal-btn{
+    margin-top:16px;font-family:'Archivo',sans-serif;font-weight:600;font-size:13.5px;
+    letter-spacing:.05em;cursor:pointer;color:var(--ink);background:var(--gold);
+    border:none;border-radius:8px;padding:9px 18px;transition:.2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .reveal-btn:hover{background:#dcb33e;transform:translateY(-1px)}
+  .reveal-btn .chev{transition:.3s}
+  .qcard.open .reveal-btn .chev{transform:rotate(180deg)}
+  .answer{
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .55s ease,opacity .45s ease,margin .4s ease;
+    background:var(--paper);color:var(--ink);border-radius:11px;margin-top:0;
+  }
+  .qcard.open .answer{max-height:1800px;opacity:1;margin-top:18px}
+  .answer-inner{padding:20px 22px}
+  .answer-inner ul{list-style:none;margin:6px 0 0}
+  .answer-inner li{position:relative;padding-left:22px;margin-bottom:9px;font-size:16.5px;line-height:1.55}
+  .answer-inner li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;
+    background:var(--crimson);border-radius:50%}
+  .answer-inner p{font-size:16.5px;line-height:1.6}
+  .answer-inner h4{font-family:'Archivo',sans-serif;font-size:12.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--gold-deep);margin:16px 0 8px}
+  .answer-inner h4:first-child{margin-top:0}
+  .kw{background:rgba(158,43,37,.12);color:var(--crimson);font-weight:600;
+    padding:1px 6px;border-radius:5px;white-space:nowrap}
+  .subq{font-family:'Fraunces',serif;font-weight:600;color:var(--teal);font-style:italic;
+    margin:18px 0 4px;font-size:17px}
+  .subq:first-of-type{margin-top:4px}
+
+  /* ---------- GLOSSARY DECK ---------- */
+  .glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .term{
+    background:#1b2745;border:1px solid rgba(195,154,43,.2);border-radius:12px;
+    padding:18px 18px 16px;cursor:pointer;transition:.25s;min-height:118px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .term:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(0,0,0,.8)}
+  .term .word{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--gold)}
+  .term .def{font-size:14.5px;color:#c7cdda;margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:.4s}
+  .term.open .def{max-height:240px;opacity:1}
+  .term .tap{font-family:'Archivo',sans-serif;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-top:12px}
+  .term.open .tap{display:none}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-sec{background:linear-gradient(180deg,#131c33,#101931)}
+  .quiz-card{background:var(--paper);color:var(--ink);border-radius:14px;
+    padding:26px 26px 22px;border:1px solid var(--paper-edge);box-shadow:0 20px 50px -28px rgba(0,0,0,.8)}
+  .quiz-progress{font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+  .quiz-q{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:10px 0 18px;line-height:1.32}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e1d4b2;
+    border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;font-family:'Spectral',serif;
+    font-size:16.5px;color:var(--ink);transition:.18s}
+  .opt:hover{border-color:var(--gold)}
+  .opt.correct{background:#e7f1e7;border-color:var(--teal);color:#13503f}
+  .opt.wrong{background:#f6e3e1;border-color:var(--crimson);color:#7a201b}
+  .opt:disabled{cursor:default}
+  .quiz-feed{margin-top:6px;min-height:24px;font-size:15.5px;font-style:italic;color:var(--ink-soft)}
+  .quiz-next{margin-top:14px;font-family:'Archivo',sans-serif;font-weight:600;letter-spacing:.04em;
+    background:var(--ink);color:var(--cream-text);border:none;border-radius:9px;padding:11px 22px;
+    cursor:pointer;font-size:14px;transition:.2s;opacity:.4;pointer-events:none}
+  .quiz-next.on{opacity:1;pointer-events:auto}
+  .quiz-next:hover{background:var(--crimson)}
+  .quiz-result{text-align:center;padding:14px 4px}
+  .quiz-result .score{font-family:'Fraunces',serif;font-weight:800;font-size:46px;color:var(--crimson)}
+  .quiz-result .rstart{margin-top:14px}
+
+  footer{padding:46px 22px 70px;text-align:center;color:var(--muted);font-size:14.5px}
+  footer .fline{font-family:'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;color:var(--gold)}
+
+  @media (max-width:560px){
+    body{font-size:17px}
+    .q{font-size:18px}
+    section{padding:50px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .fu{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- oak-leaf crest: heroism (chapter symbol) -->
+  <svg class="crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" stroke="#c39a2b" stroke-width="2"/>
+    <path d="M32 14c4 6 4 12 0 18-4-6-4-12 0-18Z" fill="#c39a2b"/>
+    <path d="M32 50c-4-6-4-12 0-18 4 6 4 12 0 18Z" fill="#c39a2b"/>
+    <path d="M14 32c6-4 12-4 18 0-6 4-12 4-18 0Z" fill="#9c7918"/>
+    <path d="M50 32c-6-4-12-4-18 0 6 4 12 4 18 0Z" fill="#9c7918"/>
+  </svg>
+  <div class="eyebrow">CBSE Class 10 · India and the Contemporary World — II · Chapter 1</div>
+  <h1>The Rise of <span>Nationalism</span> in Europe</h1>
+  <p class="sub">Every NCERT question — answered in board-exam keywords. Test yourself first, then tap to check. Built around the chapter's own world: the tricolour, the marching of nations, Marianne and Germania.</p>
+  <div class="meta">
+    <span class="pill">All NCERT Questions</span>
+    <span class="pill">Animated Timeline</span>
+    <span class="pill">Self-Test Cards</span>
+    <span class="pill">Key Terms</span>
+    <span class="pill">Quick Quiz</span>
+  </div>
+</header>
+
+<!-- ============ TIMELINE ============ -->
+<section class="timeline-sec">
+  <div class="wrap">
+    <div class="sec-head fu"><span class="sec-num">TL</span><h2 class="sec-title">Some Important Dates</h2></div>
+    <p class="sec-lead fu">Like Sorrieu's dream of nations marching in a long train, the chapter moves along these milestones. Tap any year to read what happened.</p>
+    <p class="tl-hint fu">Tap a marker →</p>
+    <div class="tl-track" id="tlTrack"></div>
+    <div class="tl-detail fu" id="tlDetail">
+      <span class="y">1789 · The French Revolution</span>
+      <p>The first clear expression of nationalism. Sovereignty was transferred from the monarchy to a body of French citizens — the people would now constitute the nation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITE IN BRIEF ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head fu"><span class="sec-num">A</span><h2 class="sec-title">Write in Brief</h2></div>
+    <p class="sec-lead fu">The short-answer questions from the back of the chapter. Frame the question in your head, then reveal the NCERT-keyword answer.</p>
+    <div id="briefList"></div>
+  </div>
+</section>
+
+<!-- ============ DISCUSS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head fu"><span class="sec-num">B</span><h2 class="sec-title">Discuss</h2></div>
+    <p class="sec-lead fu">The long-answer questions — these carry the heaviest marks in the board exam.</p>
+    <div id="discussList"></div>
+  </div>
+</section>
+
+<!-- ============ SOURCE & ACTIVITY ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head fu"><span class="sec-num">C</span><h2 class="sec-title">Source &amp; Activity Questions</h2></div>
+    <p class="sec-lead fu">The in-text prompts beside the sources, cartoons and figures. These train source-based answers, which CBSE now tests heavily.</p>
+    <div id="sourceList"></div>
+  </div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head fu"><span class="sec-num">D</span><h2 class="sec-title">Key Terms — "New Words"</h2></div>
+    <p class="sec-lead fu">Every glossary term the chapter introduces. Tap a card to flip its definition. Examiners reward exact wording here.</p>
+    <div class="glossary-grid fu" id="glossary"></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="quiz-sec">
+  <div class="wrap">
+    <div class="sec-head fu"><span class="sec-num">E</span><h2 class="sec-title">Quick Quiz</h2></div>
+    <p class="sec-lead fu">Ten one-mark checks. Pick an answer to see if you're right and why.</p>
+    <div class="quiz-card fu" id="quizCard"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fline">End of Chapter 1</div>
+  <p style="margin-top:12px">Interactive study notes for <em>The Rise of Nationalism in Europe</em>.<br>Answers written to NCERT / CBSE terminology — pair this with reading the original chapter.</p>
+</footer>
+
+<script>
+/* ---------------- TIMELINE DATA ---------------- */
+const timeline=[
+  {y:"1789",mini:"French Revolution",title:"The French Revolution",t:"The first clear expression of nationalism. Sovereignty was transferred from the monarchy to a body of French citizens — the people would henceforth constitute the nation and shape its destiny."},
+  {y:"1797",mini:"Napoleon in Italy",title:"Napoleon invades Italy",t:"Napoleon invades Italy and the Napoleonic Wars begin. French armies carried the idea of nationalism abroad."},
+  {y:"1804",mini:"Civil Code",title:"The Napoleonic Code",t:"The Civil Code of 1804 did away with privileges based on birth, established equality before the law and secured the right to property — and was exported to regions under French control."},
+  {y:"1814-15",mini:"Congress of Vienna",title:"Fall of Napoleon · Vienna Settlement",t:"European powers — Britain, Russia, Prussia and Austria — met at Vienna, hosted by Chancellor Metternich, to draw up the Treaty of Vienna (1815) and restore the conservative order."},
+  {y:"1821",mini:"Greek struggle",title:"Greek War of Independence begins",t:"The Greek struggle for independence from the Ottoman Empire begins. It mobilised nationalist feeling across Europe."},
+  {y:"1832",mini:"Greece free",title:"Treaty of Constantinople",t:"The Treaty of Constantinople recognised Greece as an independent nation."},
+  {y:"1834",mini:"Zollverein",title:"The Zollverein customs union",t:"A customs union (zollverein) was formed at the initiative of Prussia, abolishing tariff barriers and binding the German states economically — economic nationalism."},
+  {y:"1848",mini:"Revolutions",title:"The Revolutions of 1848",t:"Artisans, workers and peasants revolted against economic hardship while the liberal middle classes demanded constitutions, freedom of the press and national unification. The Frankfurt Parliament met in the Church of St Paul."},
+  {y:"1859-70",mini:"Italy unified",title:"Unification of Italy",t:"Cavour's diplomacy, the defeat of Austria (1859) and Garibaldi's Expedition of the Thousand led to Victor Emmanuel II being proclaimed king of a united Italy in 1861, completed by 1870."},
+  {y:"1866-71",mini:"Germany unified",title:"Unification of Germany",t:"Three wars over seven years — with Austria, Denmark and France — engineered by Otto von Bismarck with the Prussian army, completed German unification."},
+  {y:"1871",mini:"German Empire",title:"German Empire proclaimed",t:"In January 1871 the Prussian king William I was proclaimed German Emperor in the Hall of Mirrors at Versailles."},
+  {y:"1905",mini:"Slav nationalism",title:"Slav nationalism rises",t:"Slav nationalism gathered force in the Habsburg and Ottoman Empires."},
+  {y:"1914",mini:"First World War",title:"Nationalism meets imperialism",t:"Nationalism, aligned with imperialism, led Europe to disaster in the First World War — the Balkans being the most serious source of tension."}
+];
+const track=document.getElementById('tlTrack');
+const detail=document.getElementById('tlDetail');
+timeline.forEach((d,i)=>{
+  const n=document.createElement('div');
+  n.className='tl-node';
+  n.innerHTML=`<div class="tl-dot"></div><div class="tl-year">${d.y}</div><div class="tl-mini">${d.mini}</div>`;
+  n.addEventListener('click',()=>{
+    document.querySelectorAll('.tl-node').forEach(x=>x.classList.remove('active'));
+    n.classList.add('active');
+    detail.style.opacity=0;
+    setTimeout(()=>{detail.innerHTML=`<span class="y">${d.y} · ${d.title}</span><p>${d.t}</p>`;detail.style.opacity=1;},150);
+  });
+  track.appendChild(n);
+  setTimeout(()=>n.classList.add('in'), 120*i);
+});
+
+/* ---------------- ANSWER BUILDERS ---------------- */
+function card(tag,q,answerHTML){
+  return `<div class="qcard fu">
+    <span class="qtag">${tag}</span>
+    <div class="q">${q}</div>
+    <button class="reveal-btn">Reveal answer <span class="chev">▾</span></button>
+    <div class="answer"><div class="answer-inner">${answerHTML}</div></div>
+  </div>`;
+}
+const k=t=>`<span class="kw">${t}</span>`;
+
+/* ----- WRITE IN BRIEF ----- */
+const brief=[
+  card("Q1 · Write a note on",
+   "Write short notes on Mazzini, Cavour, the Greek War of Independence, the Frankfurt Parliament, and the role of women in nationalist struggles.",
+   `<div class="subq">a) Giuseppe Mazzini</div><ul>
+      <li>Italian revolutionary, born in ${k('Genoa, 1805')}; member of the secret society of the ${k('Carbonari')}.</li>
+      <li>Sent into exile in 1831 for attempting a revolution in Liguria.</li>
+      <li>Founded two underground societies — ${k('Young Italy')} in Marseilles and ${k('Young Europe')} in Berne.</li>
+      <li>Believed God had intended nations to be the natural units of mankind; Italy had to be forged into a single unified republic.</li>
+      <li>Metternich described him as "the most dangerous enemy of our social order".</li></ul>
+    <div class="subq">b) Count Camillo de Cavour</div><ul>
+      <li>Chief Minister who led the movement to unify Italy; neither a revolutionary nor a democrat.</li>
+      <li>Spoke French better than Italian.</li>
+      <li>Through a tactful ${k('diplomatic alliance with France')}, Sardinia-Piedmont defeated the Austrian forces in 1859.</li></ul>
+    <div class="subq">c) The Greek War of Independence</div><ul>
+      <li>Greece had been part of the ${k('Ottoman Empire')} since the fifteenth century; the struggle began in 1821.</li>
+      <li>Greeks got support from exiles and West Europeans who admired ancient Greek culture, seen as the ${k('cradle of European civilisation')}.</li>
+      <li>The poet ${k('Lord Byron')} organised funds and died of fever in 1824.</li>
+      <li>The ${k('Treaty of Constantinople, 1832')} recognised Greece as an independent nation.</li></ul>
+    <div class="subq">d) The Frankfurt Parliament</div><ul>
+      <li>On 18 May 1848, 831 elected representatives convened in the ${k('Church of St Paul')}, Frankfurt.</li>
+      <li>Drafted a constitution for a German nation headed by a monarchy subject to a parliament.</li>
+      <li>The crown was offered to ${k('Friedrich Wilhelm IV')}, King of Prussia, who rejected it.</li>
+      <li>Dominated by the middle classes, it lost the support of workers and artisans; troops were called in and it was forced to disband.</li></ul>
+    <div class="subq">e) The role of women in nationalist struggles</div><ul>
+      <li>Women participated actively — formed political associations, founded newspapers, joined meetings and demonstrations.</li>
+      <li>Yet they were denied ${k('suffrage')} during the Assembly elections and admitted to the Frankfurt Parliament only as observers in the visitors' gallery.</li>
+      <li>Example: ${k('Louise Otto-Peters')}, who argued "Liberty is indivisible".</li></ul>`),
+
+  card("Q2",
+   "What steps did the French revolutionaries take to create a sense of collective identity among the French people?",
+   `<ul>
+      <li>Promoted the ideas of ${k('la patrie')} (the fatherland) and ${k('le citoyen')} (the citizen) — a united community with equal rights.</li>
+      <li>Chose a new French flag, the ${k('tricolour')}, to replace the royal standard.</li>
+      <li>The Estates General was renamed the ${k('National Assembly')}, elected by active citizens.</li>
+      <li>Composed new hymns, took oaths and commemorated martyrs in the name of the nation.</li>
+      <li>Set up a ${k('centralised administrative system')} with uniform laws for all citizens.</li>
+      <li>Abolished internal customs duties; adopted a uniform system of ${k('weights and measures')}.</li>
+      <li>French (as spoken in Paris) became the common language; regional dialects were discouraged.</li></ul>`),
+
+  card("Q3",
+   "Who were Marianne and Germania? What was the importance of the way in which they were portrayed?",
+   `<ul>
+      <li>Both were female ${k('allegories')} of the nation — they gave the abstract idea of the nation a concrete form.</li>
+      <li>${k('Marianne')} personified the French nation; her attributes — the ${k('red cap')}, the tricolour and the cockade — were drawn from Liberty and the Republic. Her statues stood in public squares and her image was on coins and stamps.</li>
+      <li>${k('Germania')} was the allegory of the German nation; she wears a ${k('crown of oak leaves')}, as the German oak stands for heroism.</li>
+      <li><strong>Importance:</strong> these images reminded people of the national symbol of unity and persuaded them to identify with the nation.</li></ul>`),
+
+  card("Q4",
+   "Briefly trace the process of German unification.",
+   `<ul>
+      <li>Nationalist feeling was widespread among middle-class Germans, who in 1848 tried to unite the German confederation — but this liberal initiative was repressed by the monarchy, the military and the ${k('Junkers')}.</li>
+      <li>${k('Prussia')} took over the leadership of national unification.</li>
+      <li>Its chief minister ${k('Otto von Bismarck')} was the architect, using the Prussian army and bureaucracy.</li>
+      <li>Three wars over seven years — with ${k('Austria, Denmark and France')} — ended in Prussian victory and completed unification.</li>
+      <li>In January 1871, the Prussian king ${k('William I')} was proclaimed German Emperor in the ${k('Hall of Mirrors at Versailles')}.</li></ul>`),
+
+  card("Q5",
+   "What changes did Napoleon introduce to make the administrative system more efficient in the territories ruled by him?",
+   `<ul>
+      <li>The ${k('Civil Code of 1804')} (the Napoleonic Code) did away with privileges based on birth, established ${k('equality before the law')} and secured the right to property.</li>
+      <li>Simplified administrative divisions.</li>
+      <li>Abolished the ${k('feudal system')} and freed peasants from serfdom and manorial dues.</li>
+      <li>Removed ${k('guild restrictions')} in towns.</li>
+      <li>Improved transport and communication systems.</li>
+      <li>Businessmen and small producers benefited from uniform laws, standardised weights and measures and a common national currency.</li></ul>`)
+];
+document.getElementById('briefList').innerHTML=brief.join('');
+
+/* ----- DISCUSS ----- */
+const discuss=[
+  card("Q1 · Discuss",
+   "Explain what is meant by the 1848 revolution of the liberals. What were the political, social and economic ideas supported by the liberals?",
+   `<p>In 1848, alongside the revolts of poor, unemployed and starving workers and peasants, the educated ${k('liberal middle classes')} led a revolution in regions where nation-states did not yet exist — Germany, Italy, Poland and the Austro-Hungarian Empire. They combined demands for ${k('constitutionalism')} with national unification.</p>
+    <h4>Political ideas</h4><ul>
+      <li>A constitution and ${k('representative government')} through parliament.</li>
+      <li>Freedom of the press and freedom of association.</li>
+      <li>Government by consent; an end to ${k('autocracy')} and clerical privileges.</li></ul>
+    <h4>Social ideas</h4><ul>
+      <li>Freedom for the individual and ${k('equality before the law')}.</li>
+      <li>Abolition of aristocratic privileges based on birth.</li></ul>
+    <h4>Economic ideas</h4><ul>
+      <li>Freedom of markets and abolition of state-imposed restrictions on the movement of goods and capital.</li>
+      <li>The ${k('inviolability of private property')}.</li></ul>`),
+
+  card("Q2 · Discuss",
+   "Choose three examples to show the contribution of culture to the growth of nationalism in Europe.",
+   `<ul>
+      <li><strong>Romanticism:</strong> Romantic artists and poets focused on emotions and a ${k('shared collective heritage')}. Herder claimed true German culture lay among the common people — ${k('das volk')} — expressed through folk songs and dances (${k('volksgeist')}).</li>
+      <li><strong>Folktales:</strong> the ${k('Grimm Brothers')} collected folktales as expressions of an authentic German spirit and saw this as part of building a German national identity.</li>
+      <li><strong>Language:</strong> in ${k('Poland')}, after Russian occupation, Polish was used in churches as a ${k('weapon of national resistance')}; Karol Kurpinski turned folk dances like the polonaise and mazurka into nationalist symbols.</li></ul>`),
+
+  card("Q3 · Discuss",
+   "Through a focus on any two countries, explain how nations developed over the nineteenth century.",
+   `<div class="subq">Germany</div><ul>
+      <li>The 1848 liberal attempt to unify was crushed; ${k('Prussia')} then led unification.</li>
+      <li>${k('Bismarck')} used the Prussian army in three wars (Austria, Denmark, France).</li>
+      <li>${k('William I')} was proclaimed German Emperor at Versailles in 1871.</li></ul>
+    <div class="subq">Italy</div><ul>
+      <li>Italy was politically fragmented into seven states; only ${k('Sardinia-Piedmont')} had an Italian ruler.</li>
+      <li>${k('Mazzini')} sought a unitary Italian republic through Young Italy.</li>
+      <li>${k('Cavour')} allied with France and defeated Austria (1859).</li>
+      <li>${k('Garibaldi')} and his ${k('Red Shirts')} led the Expedition of the Thousand into the south (1860).</li>
+      <li>In 1861 ${k('Victor Emmanuel II')} was proclaimed king of a united Italy.</li></ul>`),
+
+  card("Q4 · Discuss",
+   "How was the history of nationalism in Britain unlike the rest of Europe?",
+   `<ul>
+      <li>It was <strong>not</strong> the result of a sudden upheaval or revolution but of a ${k('long-drawn-out process')}.</li>
+      <li>There was no British nation before the eighteenth century; primary identities were ${k('ethnic')} — English, Welsh, Scot, Irish.</li>
+      <li>The English nation grew in power and the English Parliament (which seized power in 1688) forged a nation-state with England at its centre.</li>
+      <li>The ${k('Act of Union (1707)')} between England and Scotland created the United Kingdom of Great Britain; Scotland's culture and Gaelic language were suppressed.</li>
+      <li>Ireland was forcibly incorporated in ${k('1801')} after Wolfe Tone's failed revolt (1798).</li>
+      <li>A new British nation was promoted through symbols — the ${k('Union Jack')}, the national anthem and the English language.</li></ul>`),
+
+  card("Q5 · Discuss",
+   "Why did nationalist tensions emerge in the Balkans?",
+   `<ul>
+      <li>The ${k('Balkans')} was a region of great geographical and ethnic variation, its peoples broadly known as the ${k('Slavs')}.</li>
+      <li>A large part was under the ${k('Ottoman Empire')}; the spread of romantic nationalism plus the empire's disintegration made the region explosive.</li>
+      <li>Subject nationalities broke away and used history to claim back their ${k('long-lost independence')}.</li>
+      <li>The Balkan states were jealous of each other and each wanted more territory.</li>
+      <li>${k('Big power rivalry')} — Russia, Germany, England and Austro-Hungary — each tried to extend control, leading to a series of wars and finally the ${k('First World War')}.</li></ul>`)
+];
+document.getElementById('discussList').innerHTML=discuss.join('');
+
+/* ----- SOURCE & ACTIVITY ----- */
+const source=[
+  card("Source A · Discuss",
+   "Summarise the attributes of a nation as Renan understands them. Why, in his view, are nations important?",
+   `<h4>Attributes of a nation (Renan)</h4><ul>
+      <li>A nation is the culmination of a long past of ${k('endeavours, sacrifice and devotion')} — a heroic past, great men and glory.</li>
+      <li>It rests on a ${k('common will in the present')} and the wish to perform great deeds together.</li>
+      <li>It is a ${k('large-scale solidarity')}; its existence is "a daily plebiscite".</li>
+      <li>A nation is <strong>not</strong> formed merely by common language, race, religion or territory.</li></ul>
+    <h4>Why nations are important</h4>
+    <p>Their existence is a ${k('guarantee of liberty')}, which would be lost if the world had only one law and only one master.</p>`),
+
+  card("Source B · Discuss",
+   "Describe the political ends that List hopes to achieve through economic measures.",
+   `<ul>
+      <li>To bind the Germans ${k('economically into a nation')}.</li>
+      <li>To strengthen the nation materially — protecting its interests externally and stimulating internal productivity.</li>
+      <li>To ${k('awaken and raise national sentiment')} through a fusion of individual and provincial interests.</li>
+      <li>List argued that a free economic system was the means to engender national feeling.</li></ul>`),
+
+  card("Activity · Fig. 1",
+   "In what way do you think Sorrieu's print depicts a utopian vision?",
+   `<ul>
+      <li>It shows an ideal world that did not yet exist — peoples of all nations marching together to offer homage to the ${k('Statue of Liberty')}.</li>
+      <li>The shattered remains of ${k('absolutist institutions')} lie on the ground.</li>
+      <li>Nations are grouped as distinct peoples, identified by their flags and national costume.</li>
+      <li>Germany carries a flag though it was <strong>not yet</strong> a united nation — an expression of liberal hopes.</li>
+      <li>Christ, saints and angels above symbolise ${k('fraternity')} among nations.</li>
+      <li>It is ${k('utopian')} because such a society was so ideal it was unlikely to actually exist.</li></ul>`),
+
+  card("Discuss · Fig. 6",
+   "The Club of Thinkers (c.1820): what is the caricaturist trying to depict?",
+   `<ul>
+      <li>The caricature mocks the ${k('censorship')} imposed by conservative regimes after 1815.</li>
+      <li>Members are shown with ${k('muzzles')}, and the rules make silence "the first commandment" — ridiculing the suppression of free speech and thought.</li>
+      <li>The plaque asks "how long will thinking be allowed to us?" — criticising autocratic restrictions on liberty and freedom of the press.</li></ul>`),
+
+  card("Discuss · Silesian Weavers",
+   "Describe the cause of the Silesian weavers' uprising (1845). Comment on the viewpoint of the journalist.",
+   `<h4>Cause</h4><ul>
+      <li>${k('Contractors')} supplied raw material and placed orders but drastically reduced the weavers' payments.</li>
+      <li>The misery of the workers was extreme, and their desperate need for jobs was exploited.</li>
+      <li>This drove the weavers to march to the contractor's mansion demanding higher wages.</li></ul>
+    <h4>Viewpoint of the journalist</h4>
+    <p>The journalist ${k('Wilhelm Wolff')} was clearly ${k('sympathetic to the weavers')}. He portrayed the contractors as exploiters and the weavers as victims of injustice driven to revolt.</p>`),
+
+  card("Discuss · Box 1",
+   "Discuss the importance of language and popular traditions in the creation of national identity.",
+   `<ul>
+      <li>${k('Romanticism')} used art, poetry, stories and music to create a sense of a shared cultural past.</li>
+      <li>${k('Folk culture')} — folk songs, poetry and dances — expressed the true spirit of the nation (${k('volksgeist')}); the Grimm Brothers collected folktales for this purpose.</li>
+      <li>In ${k('Poland')}, after Russian occupation, the Polish language was used in churches as a ${k('weapon of national resistance')}; priests who refused to preach in Russian were jailed or sent to Siberia.</li>
+      <li>Vernacular language carried the nationalist message to a largely illiterate audience.</li></ul>`),
+
+  card("Source C · Discuss",
+   "Compare the positions on women's rights voiced by the three writers. What do they reveal about liberal ideology?",
+   `<h4>The three positions</h4><ul>
+      <li><strong>Carl Welcker:</strong> men and women have different functions; woman is the weaker, her sphere is the home, and equality would endanger the family — a ${k('conservative')} view denying women equal rights.</li>
+      <li><strong>Louise Otto-Peters:</strong> "Liberty is indivisible" — freedom must extend to all human beings, including women.</li>
+      <li><strong>Anonymous reader:</strong> it is unjust that propertied, talented women are denied the vote while even an uneducated man may vote.</li></ul>
+    <h4>What this reveals about liberal ideology</h4>
+    <p>Liberalism stressed liberty and ${k('equality before the law')}, but this did <strong>not</strong> necessarily mean ${k('universal suffrage')}. Liberal ideology was divided and contradictory on women — women remained largely excluded from political rights.</p>`)
+];
+document.getElementById('sourceList').innerHTML=source.join('');
+
+/* ---------------- REVEAL TOGGLES ---------------- */
+document.querySelectorAll('.qcard').forEach(c=>{
+  c.querySelector('.reveal-btn').addEventListener('click',()=>{
+    const open=c.classList.toggle('open');
+    c.querySelector('.reveal-btn').firstChild.textContent = open ? 'Hide answer ' : 'Reveal answer ';
+  });
+});
+
+/* ---------------- GLOSSARY ---------------- */
+const terms=[
+  ["Absolutist","A government or system of rule with no restraints on power — historically, a centralised, militarised and repressive monarchy."],
+  ["Utopian","A vision of a society so ideal that it is unlikely to actually exist."],
+  ["Plebiscite","A direct vote by which all the people of a region are asked to accept or reject a proposal."],
+  ["Suffrage","The right to vote."],
+  ["Conservatism","A political philosophy stressing tradition, established institutions and customs, preferring gradual development to quick change."],
+  ["Feminist","Awareness of women's rights and interests, based on belief in the social, economic and political equality of the genders."],
+  ["Ideology","A system of ideas reflecting a particular social and political vision."],
+  ["Ethnic","Relating to a common racial, tribal or cultural origin that a community identifies with or claims."],
+  ["Allegory","When an abstract idea (e.g. liberty, freedom) is expressed through a person or thing — having a literal and a symbolic meaning."],
+  ["Nation-state","A state in which the majority of citizens — not only its rulers — develop a sense of common identity and shared history."]
+];
+document.getElementById('glossary').innerHTML=terms.map(([w,d])=>
+  `<div class="term"><div class="word">${w}</div><div class="def">${d}</div><div class="tap">Tap to flip</div></div>`).join('');
+document.querySelectorAll('.term').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+
+/* ---------------- QUIZ ---------------- */
+const quiz=[
+  {q:"Who prepared the 1848 series of prints visualising a world of 'democratic and social Republics'?",
+   o:["Eugène Delacroix","Frédéric Sorrieu","Philip Veit","Andreas Rebmann"],a:1,
+   e:"Frédéric Sorrieu, a French artist, made the four prints in 1848."},
+  {q:"The first clear expression of nationalism came with the —",
+   o:["Congress of Vienna","French Revolution of 1789","Greek War of Independence","Zollverein"],a:1,
+   e:"The French Revolution (1789) transferred sovereignty to a body of French citizens."},
+  {q:"The Civil Code of 1804 is also known as the —",
+   o:["Treaty of Vienna","Napoleonic Code","Act of Union","Vienna Settlement"],a:1,
+   e:"The Napoleonic Code abolished privileges of birth and established equality before the law."},
+  {q:"The 1815 Congress of Vienna was hosted by —",
+   o:["Otto von Bismarck","Giuseppe Mazzini","Duke Metternich","Count Cavour"],a:2,
+   e:"It was hosted by the Austrian Chancellor Duke Metternich."},
+  {q:"Giuseppe Mazzini founded the underground societies —",
+   o:["Young Italy and Young Europe","The Carbonari and Red Shirts","Zollverein and Junkers","St Paul and Liguria"],a:0,
+   e:"Young Italy (Marseilles) and Young Europe (Berne)."},
+  {q:"The customs union formed in 1834 at Prussia's initiative was the —",
+   o:["Zollverein","Reichstag","Plebiscite","Bundesrat"],a:0,
+   e:"The zollverein abolished tariff barriers and bound the German states economically."},
+  {q:"The Frankfurt Parliament convened in 1848 in the —",
+   o:["Hall of Mirrors","Church of St Paul","Sorbonne","Palace of Versailles"],a:1,
+   e:"831 representatives met in the Church of St Paul."},
+  {q:"The architect of German unification was —",
+   o:["Victor Emmanuel II","Otto von Bismarck","Lord Byron","Garibaldi"],a:1,
+   e:"Bismarck used the Prussian army and bureaucracy; three wars completed unification."},
+  {q:"Garibaldi's volunteers in the Expedition of the Thousand were known as the —",
+   o:["Junkers","Carbonari","Red Shirts","Jacobins"],a:2,
+   e:"They were popularly known as the Red Shirts."},
+  {q:"Germania, the allegory of the German nation, wears a crown of —",
+   o:["laurel leaves","oak leaves","olive branches","red caps"],a:1,
+   e:"A crown of oak leaves — the German oak stands for heroism."}
+];
+let qi=0,score=0;
+const qc=document.getElementById('quizCard');
+function renderQuiz(){
+  const item=quiz[qi];
+  qc.innerHTML=`
+    <div class="quiz-progress">Question ${qi+1} of ${quiz.length} · Score ${score}</div>
+    <div class="quiz-q">${item.q}</div>
+    <div id="opts">${item.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+    <div class="quiz-feed" id="feed"></div>
+    <button class="quiz-next" id="nextBtn">${qi===quiz.length-1?'See result':'Next question'}</button>`;
+  const feed=document.getElementById('feed');
+  const nextBtn=document.getElementById('nextBtn');
+  qc.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const chosen=+btn.dataset.i;
+      qc.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+      if(chosen===item.a){btn.classList.add('correct');score++;feed.textContent='Correct. '+item.e;}
+      else{btn.classList.add('wrong');qc.querySelector(`.opt[data-i="${item.a}"]`).classList.add('correct');
+        feed.textContent='Not quite. '+item.e;}
+      nextBtn.classList.add('on');
+    });
+  });
+  nextBtn.addEventListener('click',()=>{qi++; qi<quiz.length?renderQuiz():renderResult();});
+}
+function renderResult(){
+  qc.innerHTML=`<div class="quiz-result">
+    <div class="quiz-progress">Your score</div>
+    <div class="score">${score} / ${quiz.length}</div>
+    <p style="margin-top:8px">${score>=8?'Board-ready. Revise once more and you have this chapter.':score>=5?'Solid start — re-read the timeline and the weaker answers above.':'Work through the reveal cards again, then retry.'}</p>
+    <button class="quiz-next on rstart" id="restart">Try again</button>
+  </div>`;
+  document.getElementById('restart').addEventListener('click',()=>{qi=0;score=0;renderQuiz();});
+}
+renderQuiz();
+
+/* ---------------- SCROLL REVEALS ---------------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.fu').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
